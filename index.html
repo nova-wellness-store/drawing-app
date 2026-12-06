@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>ارسم والوّن</title>
+<meta name="description" content="تطبيق رسم للأطفال والكبار: فرش، ألوان، أشكال، وحفظ الرسمة على الموبايل.">
+<meta name="theme-color" content="#ff6b8a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ارسم والوّن">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" class="mode-kids">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🎨</span>
+      <span class="name">ارسم والوّن</span>
+    </div>
+
+    <div class="mode-switch" role="group" aria-label="وضع الاستخدام">
+      <button type="button" class="mode-btn" data-mode="kids">أطفال</button>
+      <button type="button" class="mode-btn" data-mode="normal">كبار</button>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" id="btnUndo" class="icon-btn" title="تراجع" aria-label="تراجع">↶</button>
+      <button type="button" id="btnRedo" class="icon-btn" title="إعادة" aria-label="إعادة">↷</button>
+      <button type="button" id="btnClear" class="icon-btn" title="مسح الكل" aria-label="مسح الكل">🧹</button>
+      <button type="button" id="btnSave" class="icon-btn primary" title="حفظ الرسمة" aria-label="حفظ الرسمة">💾</button>
+      <button type="button" id="btnInstall" class="icon-btn install hidden" title="تثبيت التطبيق" aria-label="تثبيت التطبيق">⬇️</button>
+      <button type="button" id="btnInfo" class="icon-btn" title="عن التطبيق" aria-label="عن التطبيق">ℹ️</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <nav class="tools" id="tools" aria-label="الأدوات">
+      <button type="button" class="tool-btn active" data-tool="brush" title="فرشاة">
+        <span class="ico">🖌️</span><span class="lbl">فرشاة</span>
+      </button>
+      <button type="button" class="tool-btn" data-tool="sparkle" title="فرشاة سحرية">
+        <span class="ico">✨</span><span class="lbl">سحرية</span>
+      </button>
+      <button type="button" class="tool-btn" data-tool="eraser" title="ممحاة">
+        <span class="ico">🧽</span><span class="lbl">ممحاة</span>
+      </button>
+      <button type="button" class="tool-btn" data-tool="fill" title="تلوين">
+        <span class="ico">🪣</span><span class="lbl">تلوين</span>
+      </button>
+      <button type="button" class="tool-btn" data-tool="stamp" title="أشكال جاهزة">
+        <span class="ico">⭐</span><span class="lbl">أشكال</span>
+      </button>
+
+      <span class="sep normal-only" aria-hidden="true"></span>
+
+      <button type="button" class="tool-btn normal-only" data-tool="line" title="خط">
+        <span class="ico">📏</span><span class="lbl">خط</span>
+      </button>
+      <button type="button" class="tool-btn normal-only" data-tool="rect" title="مستطيل">
+        <span class="ico">▭</span><span class="lbl">مستطيل</span>
+      </button>
+      <button type="button" class="tool-btn normal-only" data-tool="ellipse" title="دايرة">
+        <span class="ico">◯</span><span class="lbl">دايرة</span>
+      </button>
+    </nav>
+
+    <div class="sheet-wrap">
+      <div class="sheet" id="sheet">
+        <canvas id="art"></canvas>
+        <canvas id="preview" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <footer class="dock">
+    <div class="brush-row normal-only" id="brushRow" aria-label="نوع الفرشاة">
+      <button type="button" class="chip active" data-brush="pen">قلم</button>
+      <button type="button" class="chip" data-brush="marker">ماركر</button>
+      <button type="button" class="chip" data-brush="crayon">كرايون</button>
+      <button type="button" class="chip" data-brush="spray">إيربرش</button>
+      <button type="button" class="chip" data-brush="neon">نيون</button>
+      <button type="button" class="chip" data-brush="rainbow">قوس قزح</button>
+    </div>
+
+    <div class="palette-row">
+      <div class="palette" id="palette" role="group" aria-label="الألوان"></div>
+      <label class="color-pick" title="لون مخصص">
+        <input type="color" id="customColor" value="#ff6b8a" aria-label="لون مخصص">
+        <span class="ico">🎨</span>
+      </label>
+    </div>
+
+    <div class="controls">
+      <label class="ctrl size-ctrl">
+        <span class="ctrl-lbl">الحجم</span>
+        <input type="range" id="sizeRange" min="2" max="80" step="1" value="10" aria-label="حجم الفرشاة">
+        <span class="dot-preview" id="dotPreview" aria-hidden="true"></span>
+      </label>
+
+      <label class="ctrl normal-only">
+        <span class="ctrl-lbl">الشفافية</span>
+        <input type="range" id="opacityRange" min="10" max="100" step="1" value="100" aria-label="شفافية الفرشاة">
+      </label>
+
+      <label class="ctrl normal-only toggle-ctrl">
+        <span class="ctrl-lbl">ممتلئ</span>
+        <input type="checkbox" id="filledToggle" aria-label="أشكال ممتلئة">
+      </label>
+
+      <label class="ctrl normal-only bg-ctrl">
+        <span class="ctrl-lbl">الخلفية</span>
+        <input type="color" id="bgColor" value="#ffffff" aria-label="لون الخلفية">
+      </label>
+    </div>
+  </footer>
+
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h2 id="modalTitle">عن التطبيق</h2>
+    <div class="modal-body" id="modalBody"></div>
+    <button type="button" id="modalClose" class="modal-btn">تمام</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
