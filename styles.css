@@ -332,6 +332,7 @@ input[type="range"]::-moz-range-thumb{
 /* ---------- modes ---------- */
 #app.mode-kids .normal-only{display:none !important}
 /* kids: bigger everything, fewer options */
+#app.mode-normal .tool-btn{width:54px;height:56px;font-size:11px}
 #app.mode-kids .tool-btn{width:64px;height:64px;font-size:12px}
 #app.mode-kids .tool-btn .ico{font-size:26px}
 #app.mode-kids .swatch{width:38px;height:38px;border-radius:11px}
@@ -353,7 +354,16 @@ input[type="range"]::-moz-range-thumb{
   .tool-btn{width:56px;height:52px;font-size:11px}
   #app.mode-kids .tool-btn{width:62px;height:58px}
   .brand .name{font-size:14px}
-  .dock{padding:6px 10px;gap:6px}
+  .dock{
+    padding:6px 10px;gap:6px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"palette controls" "brushes brushes";
+    align-items:center;
+  }
+  .brush-row{grid-area:brushes}
+  .palette-row{grid-area:palette;min-width:0}
+  .controls{grid-area:controls}
   .palette{grid-template-rows:repeat(1,1fr)}
   .swatch{width:28px;height:28px}
   #app.mode-kids .swatch{width:34px;height:34px}

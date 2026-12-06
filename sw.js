@@ -1,10 +1,10 @@
 /* ارسم والوّن — service worker (offline first) */
-var CACHE = 'rasm-v4';
+var CACHE = 'rasm-v5';
 var ASSETS = [
   './',
   './index.html',
-  './styles.css?v=4',
-  './app.js?v=4',
+  './styles.css?v=5',
+  './app.js?v=5',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
