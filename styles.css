@@ -365,6 +365,7 @@ input[type="range"]::-moz-range-thumb{
   .palette-row{grid-area:palette;min-width:0}
   .controls{grid-area:controls}
   .palette{grid-template-rows:repeat(1,1fr)}
+  #app.mode-kids .palette{grid-template-rows:repeat(1,1fr)}
   .swatch{width:28px;height:28px}
   #app.mode-kids .swatch{width:34px;height:34px}
   .brush-row .chip{padding:6px 12px;min-height:32px}
