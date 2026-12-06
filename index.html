@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <div id="app" class="mode-kids">
@@ -24,18 +24,17 @@
       <span class="name">ارسم والوّن</span>
     </div>
 
-    <div class="mode-switch" role="group" aria-label="وضع الاستخدام">
-      <button type="button" class="mode-btn" data-mode="kids">أطفال</button>
-      <button type="button" class="mode-btn" data-mode="normal">كبار</button>
-    </div>
+    <button type="button" id="btnMode" class="mode-pill" aria-label="تبديل الوضع بين أطفال وكبار">
+      <span class="mode-ico" aria-hidden="true">🔄</span>
+      <span class="mode-txt">أطفال</span>
+    </button>
 
     <div class="top-actions">
       <button type="button" id="btnUndo" class="icon-btn" title="تراجع" aria-label="تراجع">↶</button>
       <button type="button" id="btnRedo" class="icon-btn" title="إعادة" aria-label="إعادة">↷</button>
-      <button type="button" id="btnClear" class="icon-btn" title="مسح الكل" aria-label="مسح الكل">🧹</button>
       <button type="button" id="btnSave" class="icon-btn primary" title="حفظ الرسمة" aria-label="حفظ الرسمة">💾</button>
       <button type="button" id="btnInstall" class="icon-btn install hidden" title="تثبيت التطبيق" aria-label="تثبيت التطبيق">⬇️</button>
-      <button type="button" id="btnInfo" class="icon-btn" title="عن التطبيق" aria-label="عن التطبيق">ℹ️</button>
+      <button type="button" id="btnMore" class="icon-btn" title="المزيد" aria-label="المزيد">☰</button>
     </div>
   </header>
 
@@ -126,12 +125,13 @@
 
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-card">
-    <h2 id="modalTitle">عن التطبيق</h2>
+    <h2 id="modalTitle">المزيد</h2>
     <div class="modal-body" id="modalBody"></div>
-    <button type="button" id="modalClose" class="modal-btn">تمام</button>
+    <div class="modal-actions" id="modalActions"></div>
+    <button type="button" id="modalClose" class="modal-btn ghost">إغلاق</button>
   </div>
 </div>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

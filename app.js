@@ -18,10 +18,11 @@
   var customColor = document.getElementById('customColor');
   var btnUndo = document.getElementById('btnUndo');
   var btnRedo = document.getElementById('btnRedo');
-  var btnClear = document.getElementById('btnClear');
   var btnSave = document.getElementById('btnSave');
   var btnInstall = document.getElementById('btnInstall');
-  var btnInfo = document.getElementById('btnInfo');
+  var btnMode = document.getElementById('btnMode');
+  var btnMore = document.getElementById('btnMore');
+  var modalActions = document.getElementById('modalActions');
   var toastEl = document.getElementById('toast');
   var modal = document.getElementById('modal');
   var modalBody = document.getElementById('modalBody');
@@ -579,17 +580,16 @@
     for (var i = 0; i < all.length; i++) all[i].classList.toggle('active', all[i] === b);
   });
 
-  document.querySelectorAll('.mode-btn').forEach(function (b) {
-    b.addEventListener('click', function () { setMode(b.dataset.mode); });
+  btnMode.addEventListener('click', function () {
+    setMode(state.mode === 'kids' ? 'normal' : 'kids');
   });
 
   function setMode(mode) {
     state.mode = mode;
     app.classList.toggle('mode-kids', mode === 'kids');
     app.classList.toggle('mode-normal', mode === 'normal');
-    document.querySelectorAll('.mode-btn').forEach(function (b) {
-      b.classList.toggle('active', b.dataset.mode === mode);
-    });
+    document.querySelector('.mode-txt').textContent = mode === 'kids' ? 'أطفال' : 'كبار';
+    btnMode.setAttribute('aria-label', mode === 'kids' ? 'الوضع الحالي أطفال، اضغطي للتبديل لكبار' : 'الوضع الحالي كبار، اضغطي للتبديل لأطفال');
     if (mode === 'kids') {
       buildPalette(KIDS_PALETTE);
       state.size = KIDS_SIZES[1];
@@ -611,30 +611,50 @@
 
   btnUndo.addEventListener('click', undo);
   btnRedo.addEventListener('click', redo);
-  btnClear.addEventListener('click', function () {
+
+  btnSave.addEventListener('click', saveDrawing);
+
+  function clearDrawing() {
     if (!window.confirm('تحب نمسح الرسمة كلها؟')) return;
     pushHistory();
     actx.clearRect(0, 0, art.width, art.height);
     pctx.clearRect(0, 0, preview.width, preview.height);
+    closeModal();
     toast('اتمسحت ✨');
-  });
+  }
 
-  btnSave.addEventListener('click', saveDrawing);
-
-  btnInfo.addEventListener('click', function () {
+  function showAbout() {
     openModal('عن التطبيق',
       '<p><b>ارسم والوّن</b> تطبيق رسم للأطفال والكبار: فرش وألوان وأشكال، وحفظ الرسمة على الموبايل.</p>' +
-      '<p><b>وضع الأطفال:</b> أزرار كبيرة وأدوات بسيطة. <b>وضع الكبار:</b> كل الأدوات، الأشكال، الشفافية، ولون مخصص.</p>' +
+      '<p><b>أطفال:</b> أزرار كبيرة وأدوات بسيطة. <b>كبار:</b> كل الأدوات، الأشكال، الشفافية، ولون مخصص.</p>' +
       '<p>التطبيق بيشتغل من غير إنترنت بعد التثبيت.</p>' +
       '<p style="margin-top:12px;opacity:.75">أمنية سليمان</p>');
+  }
+
+  btnMore.addEventListener('click', function () {
+    openModal('المزيد', '', [
+      { label: '🧹  امسح الرسمة', act: clearDrawing },
+      { label: '⬇️  تثبيت التطبيق', act: function () { closeModal(); installFlow(); } },
+      { label: 'ℹ️  عن التطبيق', act: showAbout }
+    ]);
   });
 
   modalClose.addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
 
-  function openModal(title, html) {
+  function openModal(title, html, actions) {
     modalTitle.textContent = title;
-    modalBody.innerHTML = html;
+    modalBody.innerHTML = html || '';
+    modalBody.style.display = html ? '' : 'none';
+    modalActions.innerHTML = '';
+    (actions || []).forEach(function (a) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'modal-btn';
+      b.textContent = a.label;
+      b.addEventListener('click', a.act);
+      modalActions.appendChild(b);
+    });
     modal.classList.remove('hidden');
   }
   function closeModal() { modal.classList.add('hidden'); }
@@ -713,7 +733,9 @@
     toast('اتثبت التطبيق 🎉');
   });
 
-  btnInstall.addEventListener('click', function () {
+  btnInstall.addEventListener('click', installFlow);
+
+  function installFlow() {
     if (deferredPrompt) {
       deferredPrompt.prompt();
       deferredPrompt.userChoice.then(function (choice) {
@@ -726,7 +748,7 @@
     openModal('تثبيت التطبيق',
       '<p><b>آيفون / آيباد:</b> افتحي الصفحة في Safari، دوسي على زر المشاركة ⬆️ ثم <b>«إضافة إلى الشاشة الرئيسية»</b>.</p>' +
       '<p><b>أندرويد:</b> من Chrome دوسي على ⋮ ثم <b>«تثبيت التطبيق»</b> أو «إضافة إلى الشاشة الرئيسية».</p>');
-  });
+  }
 
   /* ---------------- diagnostics (used for automated checks) ---------------- */
   window.__diag = function () {

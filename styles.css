@@ -62,25 +62,18 @@ body{
 .brand .logo{font-size:20px;line-height:1}
 .brand .name{font-weight:800;font-size:16px;letter-spacing:0}
 
-.mode-switch{
-  display:flex;
+.mode-pill{
+  display:flex;align-items:center;gap:6px;
+  border:0;border-radius:999px;
+  padding:9px 16px;
   background:var(--panel);
-  border-radius:var(--r-md);
-  padding:4px;
   box-shadow:var(--shadow-sm);
-  gap:4px;
+  font:inherit;font-weight:800;font-size:14px;color:var(--ink);
+  cursor:pointer;min-height:40px;
 }
-.mode-btn{
-  border:0;background:transparent;color:var(--ink-soft);
-  font:inherit;font-weight:700;font-size:14px;
-  padding:8px 14px;border-radius:10px;cursor:pointer;
-  min-height:36px;
-}
-.mode-btn.active{
-  background:linear-gradient(180deg,var(--coral),var(--coral-deep));
-  color:#fff;
-  box-shadow:0 2px 6px rgba(232,53,109,.35);
-}
+.mode-pill .mode-ico{font-size:13px;opacity:.65}
+#app.mode-kids .mode-pill{background:linear-gradient(180deg,#ffe6ec,#ffd0dc);color:#c81d4e}
+#app.mode-normal .mode-pill{background:linear-gradient(180deg,#ece7ff,#ded4ff);color:#5b3ce0}
 
 .top-actions{
   margin-inline-start:auto;
@@ -324,10 +317,17 @@ input[type="range"]::-moz-range-thumb{
 .modal-btn{
   margin-top:8px;width:100%;
   border:0;border-radius:var(--r-md);
-  padding:12px;font:inherit;font-weight:800;font-size:15px;
+  padding:14px;font:inherit;font-weight:800;font-size:15px;
   background:linear-gradient(180deg,var(--coral),var(--coral-deep));
   color:#fff;cursor:pointer;
 }
+.modal-btn.ghost{
+  background:#f4eef9;color:var(--ink-soft);
+  margin-top:10px;padding:12px;font-size:14px;
+}
+.modal-actions{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.modal-actions .modal-btn{margin-top:0;background:#f7f2ff;color:var(--ink);font-weight:700;text-align:start;padding:14px 16px}
+.modal-actions .modal-btn:active{transform:translateY(1px)}
 
 /* ---------- modes ---------- */
 #app.mode-kids .normal-only{display:none !important}
@@ -360,9 +360,9 @@ input[type="range"]::-moz-range-thumb{
   .brush-row .chip{padding:6px 12px;min-height:32px}
 }
 
-@media (max-width:430px){
-  .brand .name{display:none}
-  .brand{padding:6px 8px}
-  .mode-btn{padding:8px 10px;font-size:13px}
-  :root{--tap:40px}
+@media (max-width:480px){
+  .brand{display:none}
+  :root{--tap:42px}
+  .icon-btn{font-size:19px}
+  .top-actions{gap:6px}
 }
