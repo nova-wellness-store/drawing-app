@@ -1,5 +1,5 @@
 /* ارسم والوّن — service worker (offline first) */
-var CACHE = 'rasm-v1';
+var CACHE = 'rasm-v2';
 var ASSETS = [
   './',
   './index.html',

@@ -106,18 +106,21 @@ body{
   flex:1 1 auto;
   min-height:0;
   display:flex;
+  flex-direction:column;
   gap:8px;
 }
 
 .tools{
   flex:0 0 auto;
   display:flex;
+  flex-direction:row;
   gap:8px;
   padding:8px;
   background:var(--panel);
   border-radius:var(--r-lg);
   box-shadow:var(--shadow);
-  overflow:auto;
+  overflow-x:auto;
+  overflow-y:hidden;
   scrollbar-width:none;
 }
 .tools::-webkit-scrollbar{display:none}
@@ -327,8 +330,9 @@ input[type="range"]::-moz-range-thumb{
 }
 
 /* ---------- modes ---------- */
+#app.mode-kids .normal-only{display:none !important}
 /* kids: bigger everything, fewer options */
-#app.mode-kids .tool-btn{width:72px;height:72px;font-size:13px}
+#app.mode-kids .tool-btn{width:64px;height:64px;font-size:12px}
 #app.mode-kids .tool-btn .ico{font-size:26px}
 #app.mode-kids .swatch{width:38px;height:38px;border-radius:11px}
 #app.mode-kids .palette{grid-template-rows:repeat(2,1fr)}
@@ -343,6 +347,7 @@ input[type="range"]::-moz-range-thumb{
   .tools{
     flex-direction:column;
     overflow-y:auto;
+    overflow-x:hidden;
     padding:6px;
   }
   .tool-btn{width:56px;height:52px;font-size:11px}
